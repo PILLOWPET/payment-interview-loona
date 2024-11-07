@@ -17,6 +17,8 @@ export type Line = {
   baseValue: number;
   percentage: number | null;
   value: number;
+  supprimable: boolean;
+  suppressionId: string | null;
 };
 
 export type Employe = {
@@ -31,6 +33,7 @@ export type BulletinAvecCotisations = {
   mois: string;
   employeId: string;
   cotisations: {
+    id: string;
     libelle: string;
     ordre: number;
     pourcentage: number;

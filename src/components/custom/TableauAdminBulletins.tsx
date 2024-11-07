@@ -13,6 +13,7 @@ import { useRouter } from "next/navigation";
 import { getNextPayrollPeriod, getPreviousPayrollPeriod } from "@/app/utils";
 import { BsArrowLeftCircle, BsArrowRightCircle } from "react-icons/bs";
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 export const TableauAdminBulletins = ({
   bulletins,
@@ -73,7 +74,11 @@ export const TableauAdminBulletins = ({
                     {bulletin.employe.prenom} {bulletin.employe.nom}
                   </Table.Cell>
                   <Table.Cell>
-                    <Button onClick={() => {}}>Voir</Button>
+                    <Link
+                      href={`/admin/${periode.year}/${periode.month}?employeId=${bulletin.employe.id}`}
+                    >
+                      <Button>Voir</Button>
+                    </Link>
                   </Table.Cell>
                 </Table.Row>
               ))}

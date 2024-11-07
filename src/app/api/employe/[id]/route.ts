@@ -6,7 +6,6 @@ export const GET = async (
   props: { params: { id: string } }
 ) => {
   const params = await props.params;
-  console.log({ params });
   const employe = await prisma.employe.findUniqueOrThrow({
     where: {
       id: params.id,
