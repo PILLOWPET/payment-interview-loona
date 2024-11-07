@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Grid, GridItem, HStack, Text, VStack } from "@chakra-ui/react";
 import Link from "next/link";
 
-export const PageBulletins = async ({
+const PageBulletins = async ({
   payrollPeriod,
   employeId,
 }: {
@@ -57,3 +57,5 @@ export const PageBulletins = async ({
     </VStack>
   );
 };
+
+export default PageBulletins;

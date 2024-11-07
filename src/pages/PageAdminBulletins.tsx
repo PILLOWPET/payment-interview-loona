@@ -15,7 +15,7 @@ import {
 import NextLink from "next/link";
 import { BiLeftArrow } from "react-icons/bi";
 
-export const PageAdminBulletins = async ({
+const PageAdminBulletins = async ({
   periode,
   employeId,
 }: {
@@ -73,3 +73,5 @@ export const PageAdminBulletins = async ({
     </VStack>
   );
 };
+
+export default PageAdminBulletins;

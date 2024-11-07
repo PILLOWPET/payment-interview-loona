@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Grid, GridItem, HStack, Text, VStack } from "@chakra-ui/react";
 import Link from "next/link";
 
-export const PageListeBulletins = async ({
+const PageListeBulletins = async ({
   periode,
 }: {
   periode: { year: "2024"; month: Month } | undefined;
@@ -39,3 +39,5 @@ export const PageListeBulletins = async ({
     </VStack>
   );
 };
+
+export default PageListeBulletins;

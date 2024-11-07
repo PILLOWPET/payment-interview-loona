@@ -1,5 +1,5 @@
 import { Month } from "@/app/types";
-import { PageAdminBulletins } from "@/pages/PageAdminBulletins";
+import PageAdminBulletins from "@/pages/PageAdminBulletins";
 import { redirect } from "next/navigation";
 
 export default async function Page({
