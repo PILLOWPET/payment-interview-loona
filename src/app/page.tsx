@@ -3,6 +3,8 @@ import { Employe } from "@/app/types";
 import { SelectEmployePourBulletin } from "@/components/custom/SelectEmployePourBulletin";
 import { Text, VStack } from "@chakra-ui/react";
 
+export const dynamic = "force-dynamic";
+
 export default async function Home() {
   const employes: Employe[] = (await fetchApi(
     "/employe/all",

@@ -1,6 +1,8 @@
 import { Month } from "@/app/types";
-import PageAdminBulletins from "@/pages/PageAdminBulletins";
+import PageAdminBulletins from "@/components/pages/PageAdminBulletins";
 import { redirect } from "next/navigation";
+
+export const dynamic = "force-dynamic";
 
 export default async function Page({
   params,
