@@ -25,10 +25,11 @@ export const PageAdminBulletins = async ({
 }) => {
   const periodeReelle = periode ?? getPayrollPeriod();
 
-  const lines: Line[] = await fetchApi(
-    `/bulletin/${periodeReelle.year}/${periodeReelle.month}?employeId=${employeId}`,
-    "GET"
-  );
+  const { lines, bulletinId }: { lines: Line[]; bulletinId: string } =
+    await fetchApi(
+      `/bulletin/${periodeReelle.year}/${periodeReelle.month}?employeId=${employeId}`,
+      "GET"
+    );
 
   const employee: Employe = await fetchApi(`/employe/${employeId}`, "GET");
 
@@ -37,7 +38,7 @@ export const PageAdminBulletins = async ({
       <Grid templateColumns="repeat(3, 1fr)" w="full">
         <GridItem>
           <Text fontSize="3xl">VUE ADMIN</Text>
-          <Link href="/admin">
+          <Link href="/">
             <Button>Aller à la vue salarié</Button>
           </Link>
         </GridItem>
@@ -65,6 +66,7 @@ export const PageAdminBulletins = async ({
         currentPeriod={periodeReelle}
         employeeName={`${employee.prenom} ${employee.nom}`}
         employeeId={employeId}
+        bulletinId={bulletinId}
       />
     </VStack>
   );

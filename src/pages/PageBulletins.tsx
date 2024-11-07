@@ -15,7 +15,7 @@ export const PageBulletins = async ({
 }) => {
   const currentPeriod = payrollPeriod ?? getPayrollPeriod();
 
-  const lines: Line[] = await fetchApi(
+  const { lines }: { lines: Line[]; bulletinId: string } = await fetchApi(
     `/bulletin/${currentPeriod.year}/${currentPeriod.month}?employeId=${employeId}`,
     "GET"
   );

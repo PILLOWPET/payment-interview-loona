@@ -31,5 +31,8 @@ export const GET = async (
     bulletinAvecCotisations
   );
 
-  return NextResponse.json(bulletinsAvecLignes);
+  return NextResponse.json({
+    lines: bulletinsAvecLignes,
+    bulletinId: bulletinAvecCotisations.id,
+  });
 };

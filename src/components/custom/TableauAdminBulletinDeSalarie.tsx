@@ -4,10 +4,12 @@ import {
   Grid,
   GridItem,
   HStack,
+  Icon,
   IconButton,
   Spinner,
   Table,
   Text,
+  useDisclosure,
   VStack,
 } from "@chakra-ui/react";
 import { Line, Month } from "@/app/types";
@@ -16,20 +18,26 @@ import { getNextPayrollPeriod, getPreviousPayrollPeriod } from "@/app/utils";
 import { BsArrowLeftCircle, BsArrowRightCircle, BsTrash } from "react-icons/bs";
 import { fetchApi } from "@/app/apiClient";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { PiPlusBold } from "react-icons/pi";
+import { AjouterCotisationModal } from "@/components/custom/AjouterCotisationModal";
 
 export const TableauAdminBulletinDeSalarie = ({
   lines,
   currentPeriod,
   employeeName,
   employeeId,
+  bulletinId,
 }: {
   lines: Line[];
   currentPeriod: { year: "2024"; month: Month };
   employeeName: string;
   employeeId: string;
+  bulletinId: string;
 }) => {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
+  const { open, onToggle, onOpen } = useDisclosure();
 
   const onNextPeriod = () => {
     const nextPeriod = getNextPayrollPeriod(currentPeriod.month);
@@ -68,15 +76,34 @@ export const TableauAdminBulletinDeSalarie = ({
   return (
     <>
       <HStack justify="center" w="full">
-        <IconButton aria-label="Précedent" onClick={onPreviousPeriod}>
-          <BsArrowLeftCircle />
-        </IconButton>
-        <Text>
-          Bulletin du mois {currentPeriod.month}/{currentPeriod.year}
-        </Text>
-        <IconButton aria-label="Suivant" onClick={onNextPeriod}>
-          <BsArrowRightCircle />
-        </IconButton>
+        <Grid templateColumns="repeat(3, 1fr)" w="full">
+          <GridItem></GridItem>
+          <GridItem>
+            <HStack justify="center">
+              <IconButton aria-label="Précedent" onClick={onPreviousPeriod}>
+                <BsArrowLeftCircle />
+              </IconButton>
+              <Text>
+                Bulletin du mois {currentPeriod.month}/{currentPeriod.year}
+              </Text>
+              <IconButton aria-label="Suivant" onClick={onNextPeriod}>
+                <BsArrowRightCircle />
+              </IconButton>
+            </HStack>
+          </GridItem>
+          <GridItem>
+            <HStack justify="end">
+              <Button onClick={onOpen}>
+                <HStack>
+                  <Icon>
+                    <PiPlusBold />
+                  </Icon>
+                  <Text>Ajouter une cotisation</Text>
+                </HStack>
+              </Button>
+            </HStack>
+          </GridItem>
+        </Grid>
       </HStack>
       <HStack
         justify="center"
@@ -153,9 +180,14 @@ export const TableauAdminBulletinDeSalarie = ({
                       <IconButton
                         aria-label="Supprimer"
                         backgroundColor="black"
-                        borderColor="white"
-                        color="white"
+                        borderColor="red.400"
+                        color="red.400"
+                        _hover={{
+                          bg: "red.400",
+                          color: "black",
+                        }}
                         onClick={() => supprimerCotisation(line.suppressionId)}
+                        size="sm"
                       >
                         <BsTrash />
                       </IconButton>
@@ -166,6 +198,11 @@ export const TableauAdminBulletinDeSalarie = ({
             </Table.Body>
           </Table.Root>
         </VStack>
+        <AjouterCotisationModal
+          open={open}
+          setOpen={onToggle}
+          bulletinId={bulletinId}
+        />
       </HStack>
     </>
   );
