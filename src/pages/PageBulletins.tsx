@@ -1,9 +1,8 @@
 import { fetchApi } from "@/app/apiClient";
 import { Line, Month } from "@/app/types";
-import { getNextPayrollPeriod, getPayrollPeriod } from "@/app/utils";
+import { getPayrollPeriod } from "@/app/utils";
 import { TableauBulletins } from "@/components/custom/TableauBulletins";
-import { HStack, IconButton, Table, Text, VStack } from "@chakra-ui/react";
-import { BsArrowLeftCircle, BsArrowRightCircle } from "react-icons/bs";
+import { Text, VStack } from "@chakra-ui/react";
 
 export const PageBulletins = async ({
   payrollPeriod,
@@ -13,7 +12,7 @@ export const PageBulletins = async ({
   const currentPeriod = payrollPeriod ?? getPayrollPeriod();
 
   const lines: Line[] = await fetchApi(
-    `http://localhost:3000/api/bulletin/${currentPeriod.year}/${currentPeriod.month}`,
+    `/bulletin/${currentPeriod.year}/${currentPeriod.month}`,
     "GET"
   );
 

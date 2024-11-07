@@ -15,6 +15,22 @@ export type Month =
 export type Line = {
   label: string;
   baseValue: number;
-  percentage: number;
+  percentage: number | null;
   value: number;
+};
+
+export type BulletinAvecCotisations = {
+  annee: string;
+  mois: string;
+  employeId: string;
+  cotisations: {
+    libelle: string;
+    ordre: number;
+    pourcentage: number;
+  }[];
+  employe: {
+    prenom: string;
+    nom: string;
+    salaire: number;
+  };
 };

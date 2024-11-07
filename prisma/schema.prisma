@@ -1,0 +1,48 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Employe {
+  id        String     @id @default(cuid())
+  prenom    String
+  nom       String
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  salaire   Int
+  bulletins Bulletin[]
+}
+
+model Bulletin {
+  id          String       @id @default(cuid())
+  annee       String
+  mois        String
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  employeId   String
+  employe     Employe      @relation(fields: [employeId], references: [id])
+  cotisations Cotisation[]
+
+  @@unique([annee, mois, employeId], name: "unique_payslip")
+}
+
+model Cotisation {
+  id          String   @id @default(cuid())
+  bulletinId  String
+  bulletin    Bulletin @relation(fields: [bulletinId], references: [id])
+  libelle     String
+  ordre       Int
+  pourcentage Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

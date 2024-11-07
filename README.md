@@ -4,6 +4,8 @@ System Requirements:
 
 - [Node 18.18](https://nodejs.org/en) or later
 - [PNPM](https://pnpm.io/installation)
+- [Supabase](https://supabase.com/docs/guides/local-development)
+- [Docker Desktop](https://docs.docker.com/desktop/)
 
 ## Getting Started
 

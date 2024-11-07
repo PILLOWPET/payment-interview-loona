@@ -1,3 +1,5 @@
+import { construireBulletinsAvecLignes } from "@/app/construireBulletinAvecLignes";
+import { prisma } from "@/app/prisma";
 import { Line, Month } from "@/app/types";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -67,5 +69,23 @@ export const GET = async (
   props: { params: { year: "2024"; month: Month } }
 ) => {
   const params = await props.params;
-  return NextResponse.json(LINES[params.year][params.month]);
+  const bulletinAvecCotisations = await prisma.bulletin.findUniqueOrThrow({
+    where: {
+      unique_payslip: {
+        annee: params.year,
+        mois: params.month,
+        employeId: "cm37eis4h0000w1edx34npe2t",
+      },
+    },
+    include: {
+      cotisations: true,
+      employe: true,
+    },
+  });
+
+  const bulletinsAvecLignes = construireBulletinsAvecLignes(
+    bulletinAvecCotisations
+  );
+
+  return NextResponse.json(bulletinsAvecLignes);
 };

@@ -46,8 +46,16 @@ export const TableauBulletins = ({
           <HStack justify="center">
             <Text>Bulletin de paie</Text>
           </HStack>
-          <HStack justify="start" w="full">
+          <HStack justify="space-between" w="full">
             Lignes du bulletin
+            <Text fontSize="lg">
+              {new Date(
+                `${currentPeriod.year}-${currentPeriod.month}-01`
+              ).toLocaleDateString("fr-FR", {
+                month: "long",
+                year: "numeric",
+              })}
+            </Text>
           </HStack>
 
           <Table.Root>
@@ -63,9 +71,17 @@ export const TableauBulletins = ({
               {lines.map((line) => (
                 <Table.Row p={10} key={line.label}>
                   <Table.Cell>{line.label}</Table.Cell>
-                  <Table.Cell>{line.baseValue}</Table.Cell>
-                  <Table.Cell>{line.percentage}</Table.Cell>
-                  <Table.Cell>{line.value}</Table.Cell>
+                  <Table.Cell>
+                    {line.percentage === null
+                      ? "-"
+                      : (line.baseValue / 100).toFixed(2).replace(".", ",")}
+                  </Table.Cell>
+                  <Table.Cell>
+                    {line.percentage === null ? "-" : line.percentage}
+                  </Table.Cell>
+                  <Table.Cell>
+                    {(line.value / 100).toFixed(2).replace(".", ",")}
+                  </Table.Cell>
                 </Table.Row>
               ))}
             </Table.Body>
