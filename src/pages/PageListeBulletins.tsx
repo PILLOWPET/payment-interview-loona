@@ -12,10 +12,10 @@ export const PageListeBulletins = async ({
   periode: { year: "2024"; month: Month } | undefined;
 }) => {
   const periodeReelle = periode ?? getPayrollPeriod();
-  const bulletins: Bulletin[] = await fetchApi(
+  const bulletins: Bulletin[] = (await fetchApi(
     `/bulletin/${periodeReelle.year}/${periodeReelle.month}/all`,
     "GET"
-  );
+  )) as Bulletin[];
   return (
     <VStack padding={10} w="full" gap={5}>
       <Grid templateColumns="repeat(3, 1fr)" w="full">

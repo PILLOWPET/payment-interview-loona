@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 export const GET = async (
   request: NextRequest,
-  props: { params: { id: string } }
+  props: { params: Promise<{ id: string }> }
 ) => {
   const params = await props.params;
   const employe = await prisma.employe.findUniqueOrThrow({

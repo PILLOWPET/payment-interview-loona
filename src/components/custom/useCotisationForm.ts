@@ -20,7 +20,7 @@ export const useCotisationForm = ({
   const onSubmit = async (data: unknown) => {
     try {
       await fetchApi("cotisation", "POST", {
-        ...data,
+        ...(data as { nom: string; taux: number }),
         bulletinId,
       });
       onClose();
