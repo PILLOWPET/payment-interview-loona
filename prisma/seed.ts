@@ -14,7 +14,7 @@ const main = async () => {
   const secondEmployee = await prisma.employe.create({
     data: {
       prenom: "Malo",
-      nom: "Bideau",
+      nom: "Bide",
       salaire: 200000,
     },
   });
@@ -53,39 +53,41 @@ const main = async () => {
         },
       },
     });
-    await prisma.bulletin.create({
-      data: {
-        annee: "2024",
-        mois: month.toString(),
-        employeId: secondEmployee.id,
-        cotisations: {
-          createMany: {
-            data: [
-              {
-                libelle: "Prévoyance Tranche A & B",
-                ordre: 1,
-                pourcentage: month > 5 ? -10 : -5,
-              },
-              {
-                libelle: "Retraite",
-                ordre: 2,
-                pourcentage: month > 3 ? -10 : -5,
-              },
-              {
-                libelle: "CSG",
-                ordre: 3,
-                pourcentage: month > 10 ? -4 : -3,
-              },
-              {
-                libelle: "Mutuelle",
-                ordre: 4,
-                pourcentage: month > 8 ? -7 : -6,
-              },
-            ],
+    if (month > 2) {
+      await prisma.bulletin.create({
+        data: {
+          annee: "2024",
+          mois: month.toString(),
+          employeId: secondEmployee.id,
+          cotisations: {
+            createMany: {
+              data: [
+                {
+                  libelle: "Prévoyance Tranche A & B",
+                  ordre: 1,
+                  pourcentage: month > 5 ? -10 : -5,
+                },
+                {
+                  libelle: "Retraite",
+                  ordre: 2,
+                  pourcentage: month > 3 ? -10 : -5,
+                },
+                {
+                  libelle: "CSG",
+                  ordre: 3,
+                  pourcentage: month > 10 ? -4 : -3,
+                },
+                {
+                  libelle: "Mutuelle",
+                  ordre: 4,
+                  pourcentage: month > 8 ? -7 : -6,
+                },
+              ],
+            },
           },
         },
-      },
-    });
+      });
+    }
   }
 };
 

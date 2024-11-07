@@ -39,7 +39,7 @@ model Bulletin {
 model Cotisation {
   id          String   @id @default(cuid())
   bulletinId  String
-  bulletin    Bulletin @relation(fields: [bulletinId], references: [id])
+  bulletin    Bulletin @relation(fields: [bulletinId], references: [id], onDelete: Cascade)
   libelle     String
   ordre       Int
   pourcentage Int

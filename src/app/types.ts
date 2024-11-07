@@ -37,3 +37,9 @@ export type BulletinAvecCotisations = {
   }[];
   employe: Employe;
 };
+
+export type Bulletin = {
+  annee: string;
+  mois: string;
+  employe: Employe;
+};
