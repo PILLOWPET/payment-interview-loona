@@ -19,6 +19,13 @@ export type Line = {
   value: number;
 };
 
+export type Employe = {
+  prenom: string;
+  nom: string;
+  salaire: number;
+  id: string;
+};
+
 export type BulletinAvecCotisations = {
   annee: string;
   mois: string;
@@ -28,9 +35,5 @@ export type BulletinAvecCotisations = {
     ordre: number;
     pourcentage: number;
   }[];
-  employe: {
-    prenom: string;
-    nom: string;
-    salaire: number;
-  };
+  employe: Employe;
 };

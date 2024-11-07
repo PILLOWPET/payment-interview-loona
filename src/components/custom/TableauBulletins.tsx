@@ -1,5 +1,13 @@
 "use client";
-import { HStack, IconButton, Table, Text, VStack } from "@chakra-ui/react";
+import {
+  Grid,
+  GridItem,
+  HStack,
+  IconButton,
+  Table,
+  Text,
+  VStack,
+} from "@chakra-ui/react";
 import { Line, Month } from "@/app/types";
 import { useRouter } from "next/navigation";
 import { getNextPayrollPeriod, getPreviousPayrollPeriod } from "@/app/utils";
@@ -8,23 +16,31 @@ import { BsArrowLeftCircle, BsArrowRightCircle } from "react-icons/bs";
 export const TableauBulletins = ({
   lines,
   currentPeriod,
+  employeeName,
+  employeeId,
 }: {
   lines: Line[];
   currentPeriod: { year: "2024"; month: Month };
+  employeeName: string;
+  employeeId: string;
 }) => {
   const router = useRouter();
 
   const onNextPeriod = () => {
     const nextPeriod = getNextPayrollPeriod(currentPeriod.month);
     if (currentPeriod.month !== "12") {
-      router.push(`/${nextPeriod.year}/${nextPeriod.month}`);
+      router.push(
+        `/${nextPeriod.year}/${nextPeriod.month}?employeId=${employeeId}`
+      );
     }
   };
 
   const onPreviousPeriod = () => {
     const previousPeriod = getPreviousPayrollPeriod(currentPeriod.month);
     if (currentPeriod.month !== "1") {
-      router.push(`/${previousPeriod.year}/${previousPeriod.month}`);
+      router.push(
+        `/${previousPeriod.year}/${previousPeriod.month}?employeId=${employeeId}`
+      );
     }
   };
 
@@ -43,9 +59,19 @@ export const TableauBulletins = ({
       </HStack>
       <HStack justify="center" border="1px solid white" w="full" p={10}>
         <VStack gap={4} w="full" align="center">
-          <HStack justify="center">
-            <Text>Bulletin de paie</Text>
-          </HStack>
+          <Grid templateColumns="repeat(3, 1fr)" w="full">
+            <GridItem />
+            <GridItem>
+              <HStack justify="center">
+                <Text>Bulletin de paie</Text>
+              </HStack>
+            </GridItem>
+            <GridItem>
+              <HStack justify="end">
+                <Text>{employeeName}</Text>
+              </HStack>
+            </GridItem>
+          </Grid>
           <HStack justify="space-between" w="full">
             Lignes du bulletin
             <Text fontSize="lg">
