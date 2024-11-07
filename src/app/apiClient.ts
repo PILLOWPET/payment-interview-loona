@@ -1,4 +1,4 @@
-const BASE_URL = "http://localhost:3000/api";
+const BASE_URL = process.env.NEXT_PUBLIC_APP_URL + "/api";
 
 export const fetchApi = async (
   path: string,
