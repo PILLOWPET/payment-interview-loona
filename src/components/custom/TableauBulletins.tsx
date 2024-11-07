@@ -61,7 +61,7 @@ export const TableauBulletins = ({
             </Table.Header>
             <Table.Body>
               {lines.map((line) => (
-                <Table.Row p={10}>
+                <Table.Row p={10} key={line.label}>
                   <Table.Cell>{line.label}</Table.Cell>
                   <Table.Cell>{line.baseValue}</Table.Cell>
                   <Table.Cell>{line.percentage}</Table.Cell>
