@@ -1,6 +1,6 @@
 import { construireBulletinsAvecLignes } from "@/app/construireBulletinAvecLignes";
 import { prisma } from "@/app/prisma";
-import { Line, Month } from "@/app/types";
+import { Month } from "@/app/types";
 import { NextRequest, NextResponse } from "next/server";
 
 export const GET = async (

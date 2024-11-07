@@ -2,7 +2,6 @@ import { fetchApi } from "@/app/apiClient";
 import { Employe, Line, Month } from "@/app/types";
 import { getPayrollPeriod } from "@/app/utils";
 import { TableauAdminBulletinDeSalarie } from "@/components/custom/TableauAdminBulletinDeSalarie";
-import { TableauAdminBulletins } from "@/components/custom/TableauAdminBulletins";
 import { Button } from "@/components/ui/button";
 import {
   Grid,

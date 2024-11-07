@@ -15,12 +15,15 @@ export const PageBulletins = async ({
 }) => {
   const currentPeriod = payrollPeriod ?? getPayrollPeriod();
 
-  const { lines }: { lines: Line[]; bulletinId: string } = await fetchApi(
+  const { lines }: { lines: Line[]; bulletinId: string } = (await fetchApi(
     `/bulletin/${currentPeriod.year}/${currentPeriod.month}?employeId=${employeId}`,
     "GET"
-  );
+  )) as { lines: Line[]; bulletinId: string };
 
-  const employee: Employe = await fetchApi(`/employe/${employeId}`, "GET");
+  const employee: Employe = (await fetchApi(
+    `/employe/${employeId}`,
+    "GET"
+  )) as Employe;
 
   return (
     <VStack padding={10} w="full" gap={5}>

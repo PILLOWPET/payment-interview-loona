@@ -1,11 +1,13 @@
 import { fetchApi } from "@/app/apiClient";
 import { Employe } from "@/app/types";
 import { SelectEmployePourBulletin } from "@/components/custom/SelectEmployePourBulletin";
-import { PageBulletins } from "@/pages/PageBulletins";
-import { Link, Text, VStack } from "@chakra-ui/react";
+import { Text, VStack } from "@chakra-ui/react";
 
 export default async function Home() {
-  const employes: Employe[] = await fetchApi("/employe/all", "GET");
+  const employes: Employe[] = (await fetchApi(
+    "/employe/all",
+    "GET"
+  )) as Employe[];
   if (!employes) {
     return <div>Aucun salarié trouvé</div>;
   }

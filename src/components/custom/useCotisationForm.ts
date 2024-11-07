@@ -17,7 +17,7 @@ export const useCotisationForm = ({
 
   const router = useRouter();
 
-  const onSubmit = async (data: any) => {
+  const onSubmit = async (data: unknown) => {
     try {
       await fetchApi("cotisation", "POST", {
         ...data,

@@ -1,14 +1,6 @@
 "use client";
-import {
-  Grid,
-  GridItem,
-  HStack,
-  IconButton,
-  Table,
-  Text,
-  VStack,
-} from "@chakra-ui/react";
-import { Bulletin, Line, Month } from "@/app/types";
+import { HStack, IconButton, Table, Text, VStack } from "@chakra-ui/react";
+import { Bulletin, Month } from "@/app/types";
 import { useRouter } from "next/navigation";
 import { getNextPayrollPeriod, getPreviousPayrollPeriod } from "@/app/utils";
 import { BsArrowLeftCircle, BsArrowRightCircle } from "react-icons/bs";
