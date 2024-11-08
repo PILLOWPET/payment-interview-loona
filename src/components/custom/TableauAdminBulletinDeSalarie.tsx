@@ -43,7 +43,7 @@ export const TableauAdminBulletinDeSalarie = ({
     const nextPeriod = getNextPayrollPeriod(currentPeriod.month);
     if (currentPeriod.month !== "12") {
       router.push(
-        `/admin/${nextPeriod.year}/${nextPeriod.month}?employeId=${employeeId}`
+        `/admin/detail/${nextPeriod.year}/${nextPeriod.month}?employeId=${employeeId}`
       );
     }
   };
@@ -52,7 +52,7 @@ export const TableauAdminBulletinDeSalarie = ({
     const previousPeriod = getPreviousPayrollPeriod(currentPeriod.month);
     if (currentPeriod.month !== "1") {
       router.push(
-        `/admin/${previousPeriod.year}/${previousPeriod.month}?employeId=${employeeId}`
+        `/admin/detail/${previousPeriod.year}/${previousPeriod.month}?employeId=${employeeId}`
       );
     }
   };

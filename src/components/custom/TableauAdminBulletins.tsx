@@ -67,7 +67,7 @@ export const TableauAdminBulletins = ({
                   </Table.Cell>
                   <Table.Cell>
                     <Link
-                      href={`/admin/${periode.year}/${periode.month}?employeId=${bulletin.employe.id}`}
+                      href={`/admin/detail/${periode.year}/${periode.month}?employeId=${bulletin.employe.id}`}
                     >
                       <Button>Voir</Button>
                     </Link>
