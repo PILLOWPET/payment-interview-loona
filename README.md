@@ -6,32 +6,68 @@ System Requirements:
 - [PNPM](https://pnpm.io/installation)
 - [Supabase](https://supabase.com/docs/guides/local-development)
 - [Docker Desktop](https://docs.docker.com/desktop/)
+- [Vercel account](https://vercel.com) (Free)
+- [Github account](https://github.com) (Free)
 
 ## Getting Started
 
-First, run the development server:
+- Start by forking this repository to your own Github account (outside of the malibou-org).
+- Make this repository `Private`
+- Create a project in Vercel and connect your repository to this project in Vercel by clicking "Add new..." > "Project" and granting access to your Github repository.
+- Create a project in Supabase under the "Free tier" with a PostgreSQL database
+- Copy the `.env.example` > `.env` in the repository
+- Follow the instructions at https://supabase.com/docs/guides/local-development/cli/getting-started to get the Docker environment running with your supabase database locally
+- Take the database URL and replace it in your `.env` with the correct URL so that your app connects to your database
+- Install the dependencies
 
-```bash
+```zsh
+pnpm i
+```
+
+- Run the development server:
+
+```zsh
 pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+You should see a page with `Aucun salarié trouvé`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+> This is because we do not have any data in our database yet.
 
-## Learn More
+## Seeding the database with data
 
-To learn more about Next.js, take a look at the following resources:
+The app already has data that you can use to setup your database.
+In your terminal, in the root folder, run:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```zsh
+npx prisma db push
+npx prisma db seed
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Now when restarting the server, you should have a list of employees in a select.
 
-## Deploy on Vercel
+## Deploying in production
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- In order to deploy on Vercel, just push to the main branch, you can then access your Deployments logs from the project page.
+- You will need to setup the variables in Vercel:
+  - `DATABASE_URL`: use the Database URL from your project settings in supabase
+  - `NEXT_PUBLIC_APP_URL`: use the link in the format `my-project.vercel.app` given by Vercel deployments
+- Give access to `@PILLOWPET` on Github to your repository as `Collaborator` (Settings > Collaborators > Add people)
+- Make sure that `Vercel Authentication` in `Deployment protection` is set to `Standard` and share your deployment URL with Hadrien
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Common pitfalls 🧨
+
+- "Outdated Prisma client" when deploying to Vercel
+
+This means that the client was not generated during the build process
+You should go to your project settings > Build & development Settings > Build command > Set "pnpm run vercel-build"
+
+- "Database calls failing" on the deployed Vercel version
+
+Try adding `?pgbouncer=true&connection_limit=1` at the end of the `DATABASE_URL` and redeploy
+
+- Other issues?
+
+Reach out to hadrien.lucas [at] malibou.co if you need help.
