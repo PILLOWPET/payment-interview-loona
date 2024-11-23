@@ -53,7 +53,9 @@ Now when restarting the server, you should have a list of employees in a select.
 - In order to deploy on Vercel, just push to the main branch, you can then access your Deployments logs from the project page.
 - You will need to setup the variables in Vercel:
   - `DATABASE_URL`: use the Database URL from your project settings in supabase
+  - `DIRECT_URL`: URL used for prisma, it should end with port 5432, if your `DATABASE_URL` is `postgresql://postgres:password@aws-XXX-XXX:6543/postgres?[parameters]` then your direct url is ``postgresql://postgres:password@aws-XXX-XXX:5432/postgres`
   - `NEXT_PUBLIC_APP_URL`: use the link in the format `my-project.vercel.app` given by Vercel deployments
+- Create your schema in the database and data with Prisma in your production DB. This can be done in CLI or with the deployment build parameters by using the commands `push`, `deploy` and `seed` of Prisma.
 - Give access to `@PILLOWPET` on Github to your repository as `Collaborator` (Settings > Collaborators > Add people)
 - Make sure that `Vercel Authentication` in `Deployment protection` is set to `Standard` and share your deployment URL with Hadrien
 
